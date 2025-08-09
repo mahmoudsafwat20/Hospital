@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<h1>Book Appointment</h1>
+
+<div class="row">
+    @foreach (var doctor in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img class="card-img-top"
+                     src="@Url.Content($"~/images/{doctor.Img}")"
+                     alt="@doctor.Name"
+                     style="height: 250px; object-fit: cover;" />
+                <div class="card-body text-center">
+                    <h5 class="card-title">@doctor.Name</h5>
+                    <p class="card-text">Specialization: @doctor.Specialization</p>
+                    <a href="/Home/CompleteAppointment?doctorId=@doctor.Id" class="btn btn-primary">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
