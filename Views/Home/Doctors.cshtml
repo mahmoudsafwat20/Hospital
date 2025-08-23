@@ -1,9 +1,45 @@
 ﻿@{
-    ViewData["Title"] = "Book Appointment";
+    ViewData["Title"] = "Doctors";
 }
 
-<h1>Book Appointment</h1>
+<h1>Doctors</h1>
 
+<!-- Filter Form -->
+<form method="get" asp-action="Doctors" class="mb-4">
+    <div class="row g-2">
+        <!-- Name Filter -->
+        <div class="col-md-4">
+            <input type="text" name="Name" class="form-control" placeholder="Search by name"
+                   value="@ViewContext.HttpContext.Request.Query["Name"]" />
+        </div>
+
+        <!-- Specialization Filter -->
+        <div class="col-md-4">
+            <select name="Specialization" class="form-control">
+                <option value="">All Specializations</option>
+                @foreach (var spec in ViewBag.Specializations)
+                {
+                    var selectedValue = ViewContext.HttpContext.Request.Query["Specialization"].ToString();
+                    if (selectedValue == spec)
+                    {
+                        <option value="@spec" selected>@spec</option>
+                    }
+                    else
+                    {
+                        <option value="@spec">@spec</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <!-- Filter Button -->
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </div>
+    </div>
+</form>
+
+<!-- Doctor Cards -->
 <div class="row">
     @foreach (var doctor in Model)
     {
@@ -22,3 +58,42 @@
         </div>
     }
 </div>
+<!-- Pagination -->
+@if (ViewBag.TotalNumOfPages > 1)
+{
+    var currentPage = (int)ViewBag.CurrentPage;
+    var totalPages = (int)ViewBag.TotalNumOfPages;
+    var queryName = ViewContext.HttpContext.Request.Query["Name"];
+    var querySpec = ViewContext.HttpContext.Request.Query["Specialization"];
+
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            <!-- Previous Button (only if not on first page) -->
+            @if (currentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("Doctors", new { Name = queryName, Specialization = querySpec, Page = currentPage - 1 })">Previous</a>
+                </li>
+            }
+
+            <!-- Page Numbers -->
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                var activeClass = (i == currentPage) ? "active" : "";
+                <li class="page-item @activeClass">
+                    <a class="page-link" href="@Url.Action("Doctors", new { Name = queryName, Specialization = querySpec, Page = i })">@i</a>
+                </li>
+            }
+
+            <!-- Next Button (only if not on last page) -->
+            @if (currentPage < totalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("Doctors", new { Name = queryName, Specialization = querySpec, Page = currentPage + 1 })">Next</a>
+                </li>
+            }
+
+        </ul>
+    </nav>
+}

@@ -19,6 +19,19 @@ namespace Hospital.Migrations
             ('Dr. Sarah Johnson', 'Pediatrics', 'doctor2.jpg'),
             ('Dr. Emily Davis', 'Dermatology', 'doctor4.jpg'),
             ('Dr. Mi chael Lee', 'Orthopedics', 'doctor3.jpg'),
+            ('Dr. John Smith', 'Cardiology', 'doctor1.jpg'),
+            ('Dr. John Smith', 'Cardiology', 'doctor1.jpg'),
+            ('Dr. Sarah Johnson', 'Pediatrics', 'doctor2.jpg'),
+            ('Dr. Emily Davis', 'Dermatology', 'doctor4.jpg'),
+            ('Dr. Mi chael Lee', 'Orthopedics', 'doctor3.jpg'),
+            ('Dr. John Smith', 'Cardiology', 'doctor1.jpg'),
+            ('Dr. Sarah Johnson', 'Pediatrics', 'doctor2.jpg'),
+            ('Dr. John Smith', 'Cardiology', 'doctor1.jpg'),
+            ('Dr. Sarah Johnson', 'Pediatrics', 'doctor2.jpg'),
+            ('Dr. Emily Davis', 'Dermatology', 'doctor4.jpg'),
+            ('Dr. Mi chael Lee', 'Orthopedics', 'doctor3.jpg'),
+            ('Dr. Emily Davis', 'Dermatology', 'doctor4.jpg'),
+            ('Dr. Mi chael Lee', 'Orthopedics', 'doctor3.jpg'),
             ('Dr. William Clark', 'Neurology', 'doctor5.jpg');
             ");
         }

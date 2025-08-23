@@ -1,16 +1,22 @@
 
-using Microsoft.EntityFrameworkCore;
+using Hospital.DataAccess;
 using Hospital.Models;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hospital.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly ApplicationDbContext _context;
 
-        public HomeController(ILogger<HomeController> logger)
+
+
+        public HomeController(ILogger<HomeController> logger, ApplicationDbContext context)
         {
             _logger = logger;
+            _context = context;
         }
 
         public IActionResult Index()
@@ -23,35 +29,78 @@ namespace Hospital.Controllers
             return View();
         }
 
-        public ViewResult Doctors()
+        public ViewResult Doctors(string? Name , string? Specialization , int Page = 1)
         {
 
-            var doctors = new List<Doctor>
-            {
-                new Doctor { Name = "Dr. John Smith", Specialization = "Cardiology", Img = "doctor1.jpg" },
-                new Doctor { Name = "Dr. Sarah Johnson", Specialization = "Pediatrics", Img = "doctor2.jpg" },
-                new Doctor { Name = "Dr. Emily Davis", Specialization = "Dermatology", Img = "doctor4.jpg" },
-                new Doctor { Name = "Dr. Michael Lee", Specialization = "Orthopedics", Img = "doctor3.jpg" },
-                new Doctor { Name = "Dr. William Clark", Specialization = "Neurology", Img = "doctor5.jpg" },
-                new Doctor { Name = "Dr. Michal Jakcson", Specialization = "danceology", Img = "doctor6.jpg" }
+            var doctors = _context.Doctors.AsQueryable();
 
-            };
-            return View(doctors);
+            if (Name is not null)
+            {
+                doctors = doctors.Where(e=>e.Name.Contains(Name));
+
+            }
+            if (Specialization is not null)
+            {
+                doctors = doctors.Where(e => e.Specialization.Contains(Specialization));
+
+            }
+            ViewBag.Specializations = _context.Doctors
+            .Select(d => d.Specialization)
+            .Distinct()
+            .ToList();
+
+            ViewBag.TotalNumOfPages = Math.Ceiling(doctors.Count()/3.0);
+
+            ViewBag.CurrentPage = Page;
+            doctors = doctors.Skip((Page - 1) * 3).Take(3);
+
+            return View(doctors.ToList());
         }
+        [HttpGet]
+
         public ViewResult ReservationsManagement()
         {
-            
+            var reservations = _context.BookDoctors
+            .Include(r => r.Doctor)
+            .ToList();
 
+            return View(reservations.ToList());
+        
+        }
+        [HttpGet]
+        public IActionResult CompleteAppointment(int? doctorId)
+        {
+            ViewBag.DoctorId = doctorId;
             return View();
         }
-        public ViewResult CompleteAppointment()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CompleteAppointment(int doctorId, string Name, DateTime AppointmentDate, TimeSpan AppointmentTime)
         {
-            return View();
+            var doctor = _context.Doctors.Find(doctorId);
+            if (doctor is null)
+            {
+                return View("Error"); 
+            }
+
+            var bookDoctor = new BookDoctor
+            {
+                DoctorId = doctorId,
+                PatientName = Name,
+                AppointmentDate = AppointmentDate,
+                AppointmentTime = AppointmentTime
+            };
+
+            await _context.BookDoctors.AddAsync(bookDoctor);
+            _context.SaveChanges();
+
+            return RedirectToAction("ReservationsManagement");
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
+
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }

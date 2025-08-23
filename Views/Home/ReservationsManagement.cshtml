@@ -1,22 +1,31 @@
-﻿@{
+﻿@model IEnumerable<Hospital.Models.BookDoctor>
+
+@{
     ViewData["Title"] = "Reservations Management";
 }
 
 <h1>Reservations Management</h1>
 
-<table class="table">
+<table class="table table-striped">
     <thead>
         <tr>
             <th>Doctor Name</th>
+            <th>Patient Name</th>
             <th>Appointment Date</th>
             <th>Appointment Time</th>
         </tr>
     </thead>
     <tbody>
-        <tr>
-            <td>PatientName</td>
-            <td>AppointmentDate</td>
-            <td>AppointmentTime</td>
-        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Doctor?.Name</td>
+                <td>@item.PatientName</td>
+                <td>@item.AppointmentDate.ToShortDateString()</td>
+                <td>@item.AppointmentTime</td>
+                <td>@Model.Count()</td>
+
+            </tr>
+        }
     </tbody>
 </table>

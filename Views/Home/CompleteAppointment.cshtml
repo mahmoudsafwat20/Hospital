@@ -1,28 +1,36 @@
 ﻿@{
     ViewData["Title"] = "Complete Appointment";
-    var doctorName = "Dr. [Name Here]"; // Replace dynamically from your model or ViewBag
+    var doctorId = ViewBag.DoctorID;       // passed from controller
 }
 
-<h1>Complete Appointment with @doctorName</h1>
+<form asp-action="CompleteAppointment" asp-controller="Home" method="post">
+    @Html.AntiForgeryToken()
 
-<form id="appointmentForm" method="post" action="/Home/CompleteAppointment">
+    <!-- Hidden Doctor ID -->
+    <input type="hidden" name="doctorId" value="@doctorId" />
+
     <div class="form-group mb-3">
-        <label for="patientName">Patient Name:</label>
-        <input type="text" class="form-control" id="patientName" name="PatientName" placeholder="Enter your full name" required />
+        <label for="Name">Patient Name:</label>
+        <input type="text" class="form-control" id="Name" name="Name"
+               placeholder="Enter your full name" required />
     </div>
+
     <div class="form-group mb-3">
-        <label for="appointmentDate">Appointment Date:</label>
-        <input type="date" class="form-control" id="appointmentDate" name="AppointmentDate"
+        <label for="AppointmentDate">Appointment Date:</label>
+        <input type="date" class="form-control" id="AppointmentDate" name="AppointmentDate"
                min="@DateTime.Now.ToString("yyyy-MM-dd")" required />
     </div>
+
     <div class="form-group mb-3">
-        <label for="appointmentTime">Appointment Time:</label>
-        <input type="time" class="form-control" id="appointmentTime" name="AppointmentTime"
+        <label for="AppointmentTime">Appointment Time:</label>
+        <input type="time" class="form-control" id="AppointmentTime" name="AppointmentTime"
                step="1800" required />
+        <small class="form-text text-muted">Appointments are in 30-minute steps.</small>
     </div>
 
-    <button type="submit" class="btn btn-primary" id="submitBtn">Complete Appointment</button>
+    <button type="submit" class="btn btn-primary">Book Appointment</button>
 </form>
+
 
 <!-- Success Modal -->
 <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">

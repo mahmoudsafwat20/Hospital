@@ -6,12 +6,17 @@
 <h1 class="text-danger">Error.</h1>
 <h2 class="text-danger">An error occurred while processing your request.</h2>
 
-@if (Model.ShowRequestId)
+@if (Model?.RequestId != null)
 {
     <p>
         <strong>Request ID:</strong> <code>@Model.RequestId</code>
     </p>
 }
+else
+{
+    <p>No Request ID available.</p>
+}
+
 
 <h3>Development Mode</h3>
 <p>
